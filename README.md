@@ -1,76 +1,72 @@
-
-# CV to HTML/CSS/JS-Portfolio Website Generator
+# CV to Portfolio Website Generator
 
 ## Overview
 
-The **CV to HTML/CSS/JS-Portfolio Website Generator** is an AI-powered application designed to transform your CV (in PDF or DOCX format) into a beautiful and responsive static HTML portfolio. Utilizing advanced tools such as CrewAI and Google Gemini, this project streamlines the process of showcasing your skills and experiences in a professional manner.
-
-Try now: https://huggingface.co/spaces/Sobit/cv-2-website
-
-Full tutorial: https://medium.com/@nepalsobit1
-
-![image](https://github.com/user-attachments/assets/0de1018d-a5f8-4d7f-b766-36ec79a144c9)
-
-![image](https://github.com/user-attachments/assets/546b6c7b-13f3-4e5c-bb2f-083d5b0ffdfe)
+An AI-powered app that turns your CV (PDF or DOCX) into a responsive, single-file HTML/CSS/JS portfolio website. Two CrewAI agents work in sequence: one analyzes the CV, the other generates the site. A Gradio interface handles upload, preview, and download.
 
 ## Features
 
-- **CV Analysis**: Analyzes your CV to extract key skills, experiences, and accomplishments.
-- **Portfolio Generation**: Generates a fully responsive HTML/CSS/JS portfolio website based on the analysis.
-- **Modern Design**: Employs a clean layout with sections for skills, projects, experiences, certifications, publications, and contact details.
-- **Easy Deployment**: The output is a complete HTML document ready for deployment.
+- **CV analysis:** extracts skills, experience, education, and achievements
+- **Portfolio generation:** produces a complete responsive page with a light/dark theme toggle
+- **Live preview and download:** view the result in the browser, then download the HTML
+- **Easy deployment:** the output is one static file, ready to host anywhere
 
-## Technologies Used
+## Improvements
 
-- **CrewAI**: Tool used for creating AI agent for CV analysis and portfolio generation.
-- **Google Gemini**: Language model for understanding and generating content.
-- **Gradio**: Framework for creating user-friendly web interfaces.
-- **pdfplumber**: For extracting text from PDF files.
-- **python-docx**: For reading DOCX files.
+- Runs on current CrewAI and Google Gemini versions
+- Uses a current Gemini model (`gemini-3.5-flash-lite`)
+- API key handling through a `.env` file (loaded with `python-dotenv`)
+- Removed the unneeded Serper search tool and its extra API key requirement
+- Fixed agent configuration issues with newer CrewAI versions
+- Fixed Windows file-encoding issues when saving the generated HTML
+- Complete dependency list and Windows-friendly setup instructions
+
+## Tech Stack
+
+CrewAI, Google Gemini, Gradio, pdfplumber, python-docx, python-dotenv
 
 ## Getting Started
 
 ### Prerequisites
+- Python 3.10+
+- A free Google Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
 
-Make sure you have the following installed:
+### Installation
 
-- Python 3.x
-- pip (Python package installer)
-
-
-### Usage
-
-1. Download the notebook file and run all the cells to host on your own.
-
-## OR
-
-1. Clone this repo.
-```
-   git clone https://github.com/sobit-nep/cv-to-portfolio-crewai-agent.git
+```bash
+git clone https://github.com/Prasamshaaaa/cv-to-portfolio-generator.git
+cd cv-to-portfolio-generator
+python -m venv venv
+venv\Scripts\activate          # macOS/Linux: source venv/bin/activate
+pip install -r requirements.txt
 ```
 
-3. Install all the required dependencies.
+### Configure your API key
+
+Create a file named `.env` in the project folder:
+
 ```
-   pip install -r requirements.txt
-   ```
-4. Start the gradio app by running,
+GEMINI_API_KEY=your-key-here
 ```
-   python gradio_app.py 
-   ```
 
-6. Click on the **Upload** button to upload and generate your portfolio.
+Never commit this file (it is listed in `.gitignore`).
 
-7. The preview webpage for generated code will be displayed, and you can download the complete code by clicking on the **Download Code** button.
+### Run
 
-## Contributing
+```bash
+python gradio_app.py
+```
 
-Contributions are welcome! If you have suggestions or improvements, feel free to create an issue or submit a pull request.
+Open http://127.0.0.1:7860, upload your CV, wait a minute or two, then preview and download your portfolio.
+
+## Notes
+
+Output quality depends on the model. Lighter models give simpler pages; you can change the model in `gradio_app.py` (the `llm = ...` line).
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT License, see the [LICENSE](LICENSE) file.
 
 ## Acknowledgements
 
-- Thanks to CrewAI and Google Gemini for their powerful tools that made this project possible.
-- P.S. As I've used the freely available Gemini model here, the output isn't that convincing. I tried OpenAI's gpt 4-o and the result was 100x better in terms of responsiveness and UI.
+CrewAI and Google Gemini.
