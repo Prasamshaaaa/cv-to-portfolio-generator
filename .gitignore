@@ -1,0 +1,5 @@
+.env
+venv/
+Portfolio_generated*.html
+gradio_app_old.py
+__pycache__/

@@ -1,6 +1,6 @@
-pdfplumber
-pdfminer.six
-crewai[tools]
-python-docx
-requests
+crewai[google-genai]
+litellm
 gradio
+pdfplumber
+python-docx
+python-dotenv
